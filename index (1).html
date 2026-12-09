@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f8f2">
+<title>SMART PLANT</title>
+<style>
+:root{--bg:#f3f8f2;--card:#fff;--ink:#183326;--muted:#718477;--green:#258653;--green2:#41ad70;--mint:#e5f4e9;--line:#e4eee5;--shadow:0 12px 35px rgba(32,82,52,.09);--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#edf7ef 0,#f7faf6 38%,#f3f8f2 100%);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(100px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#43b978,#167548);display:grid;place-items:center;color:#fff;font-size:25px;box-shadow:0 8px 18px #25865333}.brand h1{font-size:19px;letter-spacing:1.5px;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.1px;margin-top:3px}.round{width:42px;height:42px;border-radius:15px;background:#fff;color:var(--green);box-shadow:var(--shadow);font-size:18px}
+.page{display:none;animation:fade .35s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.greeting{margin:4px 2px 18px}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--green);font-weight:800}.greeting h2{font-size:27px;line-height:1.15;margin:7px 0 6px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.connect{border-radius:25px;padding:18px;background:linear-gradient(120deg,#176c43,#319a60);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 28px #1c794133;margin-bottom:20px;position:relative;overflow:hidden}.connect:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff25;border-radius:50%;right:65px;top:-95px}.connect h3{margin:0 0 5px;font-size:16px}.connect p{margin:0;color:#d9f0e1;font-size:12px}.connect button{position:relative;z-index:1;background:#fff;color:#176c43;border-radius:14px;padding:12px 16px;font-weight:800;font-size:12px;white-space:nowrap}.status{display:inline-flex;align-items:center;gap:6px;font-size:11px;margin-top:9px;color:#e0f7e8}.dot{width:7px;height:7px;border-radius:50%;background:#ffcf68;box-shadow:0 0 0 4px #ffffff20}.dot.on{background:#7dffae}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:23px 2px 12px}.section-head h3{font-size:16px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.metric{background:var(--card);border:1px solid #eaf1e9;border-radius:21px;padding:15px;box-shadow:var(--shadow);min-height:132px;position:relative;overflow:hidden;animation:rise .55s both}.metric:nth-child(2){animation-delay:.06s}.metric:nth-child(3){animation-delay:.12s}.metric:nth-child(4){animation-delay:.18s}.metric:nth-child(5){animation-delay:.24s}.metric:nth-child(6){animation-delay:.3s}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.metric-top{display:flex;justify-content:space-between;align-items:center}.metric-icon{width:34px;height:34px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:17px}.metric small{font-size:11px;color:var(--muted)}.value{font-size:27px;font-weight:850;letter-spacing:-1px;margin:12px 0 7px}.value em{font-size:12px;font-style:normal;color:var(--muted);font-weight:600;letter-spacing:0}.track{height:6px;background:#edf3ed;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#49b879,#20804d);border-radius:9px;transition:width 1s ease}
+.note{font-size:11px;color:var(--muted);margin:14px 3px 0;line-height:1.5}.plant-hero{background:linear-gradient(135deg,#e1f4e6,#f8fff8);border:1px solid #e0efe2;border-radius:25px;padding:20px;margin:6px 0 16px}.plant-hero h2{font-size:25px;margin:7px 0}.plant-hero p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.upload{background:#fff;border:1.5px dashed #b9d8c0;border-radius:23px;padding:20px;text-align:center;box-shadow:var(--shadow)}.camera{width:54px;height:54px;border-radius:18px;background:var(--mint);display:grid;place-items:center;margin:0 auto 10px;font-size:25px}.upload h3{margin:5px 0;font-size:16px}.upload p{font-size:12px;color:var(--muted);margin:0 0 15px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.primary,.secondary{padding:12px 16px;border-radius:14px;font-weight:800;font-size:12px}.primary{background:linear-gradient(120deg,#248653,#3ca96c);color:#fff;box-shadow:0 7px 16px #24865330}.secondary{background:#eef6ef;color:#26794c}.preview{display:none;width:100%;max-height:270px;object-fit:cover;border-radius:17px;margin:15px 0 0}.result{display:none;background:#fff;border:1px solid var(--line);border-radius:23px;padding:18px;margin-top:15px;box-shadow:var(--shadow)}.result h3{margin:0 0 8px}.result p{font-size:13px;line-height:1.6;color:#53695a;white-space:pre-wrap}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.mini{background:#f2f8f2;border-radius:15px;padding:12px 8px;text-align:center}.mini b{font-size:20px;display:block}.mini span{font-size:10px;color:var(--muted)}
+.loading{display:none;margin:14px auto;color:var(--green);font-size:12px;font-weight:700}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #d5e9d9;border-top-color:var(--green);border-radius:50%;vertical-align:middle;animation:spin .7s linear infinite;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
+nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:10px 22px calc(10px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e5eee5;display:grid;grid-template-columns:1fr 1fr;gap:10px}.navbtn{background:transparent;color:#829187;padding:8px;border-radius:15px;font-size:11px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:8px}.navbtn .ni{font-size:18px}.navbtn.active{background:#e8f5eb;color:#217b4b}
+footer{text-align:center;color:#91a197;font-size:10px;padding:25px 0 5px}
+@media(min-width:520px){body{padding:0 0 20px}.app{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">🌱</div><div><h1>SMART PLANT</h1><small>AKYLLY ÖSÜMLIK GÖZEGÇILIGI</small></div></div><button class="round" id="refresh" aria-label="Täzele">↻</button></header>
+
+<main>
+<section class="page active" id="home">
+<div class="greeting"><div class="eyebrow">Hoş geldiňiz</div><h2>Ösümligiňize<br>akylly gözegçilik.</h2><p class="sub">Ösümligiňiziň ýagdaýyny bir ýerde yzarlaň.</p></div>
+<div class="connect"><div><h3>ESP32 birikmesi</h3><p id="btText">Enjam entek birikdirilmedi</p><div class="status"><i class="dot" id="btDot"></i><span id="btStatus">Birikdirilmedi</span></div></div><button id="connectBtn">Birikdir</button></div>
+<div class="section-head"><h3>Ösümligiň görkezijileri</h3><span>Göni maglumat</span></div>
+<div class="metrics">
+<div class="metric"><div class="metric-top"><span class="metric-icon">💧</span><small>Suw zerurlygy</small></div><div class="value" id="water">—<em> %</em></div><div class="track"><div class="fill" id="waterBar"></div></div></div>
+<div class="metric"><div class="metric-top"><span class="metric-icon">🌱</span><small>Toprak çyglylygy</small></div><div class="value" id="moisture">—<em> %</em></div><div class="track"><div class="fill" id="moistureBar"></div></div></div>
+<div class="metric"><div class="metric-top"><span class="metric-icon">☀️</span><small>Gün şöhlesi</small></div><div class="value" id="light">—<em> %</em></div><div class="track"><div class="fill" id="lightBar"></div></div></div>
+<div class="metric"><div class="metric-top"><span class="metric-icon">⚡</span><small>EC geçirijiligi</small></div><div class="value" id="ec">—<em> mS/cm</em></div><div class="track"><div class="fill" id="ecBar"></div></div></div>
+<div class="metric"><div class="metric-top"><span class="metric-icon">🧂</span><small>Toprak duzlulygy</small></div><div class="value" id="salinity">—<em> %</em></div><div class="track"><div class="fill" id="salinityBar"></div></div></div>
+<div class="metric"><div class="metric-top"><span class="metric-icon">🧪</span><small>Toprak pH</small></div><div class="value" id="ph">—<em> / 14</em></div><div class="track"><div class="fill" id="phBar"></div></div></div>
+</div>
+<p class="note">Görkezijiler ESP32 birikdirilende datçiklerden täzelener. Häzirlikçe maglumat ýok. Suw zerurlygy ösümligiň görnüşine görä kalibrlenmelidir.</p>
+</section>
+
+<section class="page" id="plant">
+<div class="plant-hero"><div class="eyebrow">Emeli aňly tanamak</div><h2>Bu nähili ösümlik? 🌿</h2><p>Ösümligi surata düşüriň ýa-da galereýadan saýlaň. Internet birikmesi we serwer sazlamasy gerek.</p></div>
+<div class="upload"><div class="camera">📷</div><h3>Ösümligiň suratyny saýlaň</h3><p>Suraty anyk we ýagty ýerde düşüriň.</p><div class="actions"><button class="primary" id="cameraBtn">📸 Surata düşür</button><button class="secondary" id="galleryBtn">🖼 Galereýa</button></div><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="galleryInput" type="file" accept="image/*" hidden><img class="preview" id="preview" alt="Saýlanan ösümligiň suraty"><div class="loading" id="loading"><i class="spinner"></i>Emeli aň ösümligi tanaýar...</div><div style="margin-top:13px"><button class="primary" id="identifyBtn" disabled>Ösümligi tana</button></div></div>
+<div class="result" id="result"><div class="eyebrow">Tanamak netijesi</div><h3 id="plantName">Netije</h3><p id="plantInfo"></p><div class="mini-grid"><div class="mini"><b id="plantWater">—</b><span>Suw</span></div><div class="mini"><b id="plantSun">—</b><span>Gün şöhlesi</span></div><div class="mini"><b id="plantHealth">—</b><span>Umumy ýagdaý</span></div></div></div>
+<p class="note">AI tanamak üçin Python serwerinde POST /identify salgysy we surat kabul edýän vision model sazlanan bolmaly. API açary bu HTML faýlynda saklanmaýar.</p>
+</section>
+</main>
+<footer>SMART PLANT · Akylly ideg, sagdyn ösümlik 🌱</footer>
+</div>
+<nav><button class="navbtn active" data-page="home"><span class="ni">⌂</span>Baş Menu</button><button class="navbtn" data-page="plant"><span class="ni">🌿</span>Akylly Ösümlik</button></nav>
+<script>
+/* Serweriň surat tanamak salgysy. Eger başga bolsa, şu setiri üýtgediň. */
+const API_ENDPOINT = "/identify";
+const SERVICE_UUID = "12345678-1234-5678-1234-56789abcdef0";
+const CHARACTERISTIC_UUID = "12345678-1234-5678-1234-56789abcdef1";
+let selectedFile=null, bleDevice=null, bleCharacteristic=null;
+
+document.querySelectorAll(".navbtn").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x===btn));
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.page));
+ window.scrollTo({top:0,behavior:"smooth"});
+}));
+document.getElementById("refresh").onclick=()=>location.reload();
+function setMetric(id,bar,val,max=100,suffix=""){
+ const n=Number(val);if(!Number.isFinite(n))return;
+ document.getElementById(id).innerHTML=`${n.toFixed(id==="ec"||id==="ph"?1:0)}<em> ${suffix}</em>`;
+ document.getElementById(bar).style.width=Math.max(0,Math.min(100,n/max*100))+"%";
+}
+function updateFromESP32(data){
+ if(data.moisture_pct!=null){setMetric("moisture","moistureBar",data.moisture_pct,100,"%");setMetric("water","waterBar",100-data.moisture_pct,100,"%");}
+ if(data.light_pct!=null)setMetric("light","lightBar",data.light_pct,100,"%");
+ if(data.ec_ms_cm!=null)setMetric("ec","ecBar",data.ec_ms_cm,5,"mS/cm");
+ if(data.salinity_pct!=null)setMetric("salinity","salinityBar",data.salinity_pct,100,"%");
+ if(data.ph!=null)setMetric("ph","phBar",data.ph,14,"/ 14");
+}
+function bluetoothState(connected){
+ document.getElementById("btStatus").textContent=connected?"Birikdirildi":"Birikdirilmedi";
+ document.getElementById("btText").textContent=connected?"ESP32 bilen baglanyşyk bar":"Enjam entek birikdirilmedi";
+ document.getElementById("btDot").classList.toggle("on",connected);
+ document.getElementById("connectBtn").textContent=connected?"Birikdirildi":"Birikdir";
+}
+document.getElementById("connectBtn").onclick=async()=>{
+ if(!navigator.bluetooth){
+  alert("Bu brauzerde Web Bluetooth goldanylmaýar. Android Bluetooth sazlamalaryny açyp, ESP32-ni saýlaň. Hakyky programma içindäki BLE üçin native Android bridge gerek.");
+  try{location.href="intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end";}catch(e){}
+  return;
+ }
+ try{
+  bleDevice=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE_UUID]}],optionalServices:[SERVICE_UUID]});
+  bleDevice.addEventListener("gattserverdisconnected",()=>bluetoothState(false));
+  const server=await bleDevice.gatt.connect();
+  const service=await server.getPrimaryService(SERVICE_UUID);
+  bleCharacteristic=await service.getCharacteristic(CHARACTERISTIC_UUID);
+  await bleCharacteristic.startNotifications();
+  bleCharacteristic.addEventListener("characteristicvaluechanged",event=>{
+   try{const txt=new TextDecoder().decode(event.target.value);updateFromESP32(JSON.parse(txt));}catch(e){console.warn("ESP32 maglumatyny okap bolmady",e);}
+  });
+  bluetoothState(true);
+ }catch(e){alert("ESP32 birikmesi amala aşmady: "+e.message);}
+};
+function pick(file){
+ if(!file)return;selectedFile=file;
+ const url=URL.createObjectURL(file),img=document.getElementById("preview");
+ img.src=url;img.style.display="block";document.getElementById("identifyBtn").disabled=false;
+ document.getElementById("result").style.display="none";
+}
+document.getElementById("cameraBtn").onclick=()=>document.getElementById("cameraInput").click();
+document.getElementById("galleryBtn").onclick=()=>document.getElementById("galleryInput").click();
+document.getElementById("cameraInput").onchange=e=>pick(e.target.files[0]);
+document.getElementById("galleryInput").onchange=e=>pick(e.target.files[0]);
+document.getElementById("identifyBtn").onclick=async()=>{
+ if(!selectedFile)return;
+ const loading=document.getElementById("loading"),btn=document.getElementById("identifyBtn");
+ loading.style.display="block";btn.disabled=true;
+ try{
+  const form=new FormData();form.append("image",selectedFile);
+  const response=await fetch(API_ENDPOINT,{method:"POST",body:form});
+  if(!response.ok)throw new Error("Serwer jogap berdi: "+response.status);
+  const data=await response.json();
+  const name=data.name||data.plant_name||data.plant||"Ösümlik tanaldy";
+  const info=data.description||data.info||data.details||data.message||"Maglumat serwerden geldi.";
+  document.getElementById("plantName").textContent=name;
+  document.getElementById("plantInfo").textContent=info;
+  document.getElementById("plantWater").textContent=data.water_pct!=null?data.water_pct+"%":(data.water||"—");
+  document.getElementById("plantSun").textContent=data.sunlight_pct!=null?data.sunlight_pct+"%":(data.sunlight||"—");
+  document.getElementById("plantHealth").textContent=data.health_pct!=null?data.health_pct+"%":(data.health||"—");
+  document.getElementById("result").style.display="block";
+ }catch(e){
+  alert("Ösümligi tanap bolmady. Interneti we Python serwerindäki /identify salgysyny barlaň. Jikme-jik: "+e.message);
+ }finally{loading.style.display="none";btn.disabled=false;}
+};
+</script>
+</body>
+</html>
